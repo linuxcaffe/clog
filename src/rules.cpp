@@ -51,8 +51,11 @@ bool loadRules (const std::string& file, std::vector <Rule>& rules)
   {
     std::string::size_type comment;
     std::string line;
+    int number = 0;
     while (std::getline (rc, line)) // Strips \n
     {
+      ++number;
+
       // Remove comments.
       if ((comment = line.find ('#')) != std::string::npos)
         line.resize (comment);
@@ -67,7 +70,8 @@ bool loadRules (const std::string& file, std::vector <Rule>& rules)
           // File::File expands relative paths, and ~user.
           File f (words[1]);
           if (! loadRules (f._data, rules))
-            return false;
+            std::cerr << "clog: " << file << ":" << number
+                      << ": cannot open " << f._data << "\n";
         }
         else
         {
@@ -78,6 +82,11 @@ bool loadRules (const std::string& file, std::vector <Rule>& rules)
           catch (int)
           {
             // Deliberately ignored - error handling.
+          }
+          catch (const std::string& error)
+          {
+            // A bad color or pattern costs its own rule, not the others.
+            std::cerr << "clog: " << file << ":" << number << ": " << error << "\n";
           }
         }
       }

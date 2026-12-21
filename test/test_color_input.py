@@ -94,3 +94,19 @@ def test_suppress(clog):
 
 def test_blank(clog):
     assert clog('default rule /b/ --> blank', 'a\nb\n') == 'a\n\nb\n\n'
+
+
+@pytest.mark.parametrize('bad', ['default rule /b/ --> bld red line', 'default rule /(b/ --> red line', 'include /nope'])
+def test_a_bad_rule_costs_only_itself(tmp_path, bad):
+    rc = tmp_path / 'rc'
+    rc.write_text(f'default rule /a/ --> red match\n{bad}\ndefault rule /b/ --> blue match\n')
+    r = subprocess.run([CLOG, '-f', str(rc)], input='a b\n', stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                       universal_newlines=True)
+    assert r.returncode == 0 and r.stdout == f'{E}31ma{E}0m {E}34mb{E}0m\n'
+    assert f'{rc}:2: ' in r.stderr
+
+
+def test_missing_rc_file_passes_input_through(tmp_path):
+    r = subprocess.run([CLOG, '-f', str(tmp_path / 'no')], input='a\nb\n', stdout=subprocess.PIPE,
+                       stderr=subprocess.PIPE, universal_newlines=True)
+    assert r.stdout == 'a\nb\n' and 'cannot open' in r.stderr and r.returncode != 0

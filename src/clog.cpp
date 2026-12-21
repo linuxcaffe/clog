@@ -191,8 +191,14 @@ int main (int argc, char** argv)
     }
     else
     {
-      std::cout << "Cannot open " << rcFile << "\n"
+      // Still a filter: the input goes through, uncolored.
+      std::cerr << "clog: cannot open " << rcFile << "\n"
                 << "See 'man clog' for details and a sample file.\n";
+
+      std::string input;
+      while (getline (std::cin, input))
+        std::cout << input << "\n";
+
       status = -1;
     }
   }

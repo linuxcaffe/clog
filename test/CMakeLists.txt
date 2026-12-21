@@ -1,7 +1,4 @@
-cmake_minimum_required (VERSION 2.8)
-if(POLICY CMP0037)
-  cmake_policy(SET CMP0037 OLD)
-endif()
+cmake_minimum_required (VERSION 3.5)
 
 include_directories (${CMAKE_SOURCE_DIR}
                      ${CMAKE_SOURCE_DIR}/src
@@ -13,9 +10,11 @@ link_directories(${CMAKE_INSTALL_PREFIX}/lib)
 
 set (test_SRCS rule.t)
 
-add_custom_target (test ./run_all --verbose
-                        DEPENDS ${test_SRCS}
-                        WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}/test)
+# 'test' is CMake's own name. The *.t scripts need Python 2.7 (run_all).
+add_custom_target (check COMMAND rule.t
+                         COMMAND ${CMAKE_COMMAND} -E env CLOG=$<TARGET_FILE:clog_executable>
+                                 python3 -m pytest -q ${CMAKE_SOURCE_DIR}/test/test_color_input.py
+                         DEPENDS ${test_SRCS} clog_executable)
 
 foreach (src_FILE ${test_SRCS})
   add_executable (${src_FILE} "${src_FILE}.cpp" test.cpp)

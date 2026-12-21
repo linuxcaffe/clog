@@ -1,0 +1,17 @@
+# clog.rules: color rules for Taskwarrior reports, on top of the theme's colors
+#
+#   SECTION rule /REGEX/  --> COLOR match      the text that matches
+#   SECTION rule "TEXT"   --> COLOR line       the whole line
+#
+# SECTION: "default" for every report, or a report's name; see clog.rc.
+# COLOR, as in Taskwarrior: "red" changes only the foreground, "on blue" only the background, "bold" and
+# "underline" add to what is there. "task color" shows them. Later rules go on top.
+# "suppress" instead of a color hides the line: a hidden task is still in the report's count.
+# A # starts a comment anywhere, so a pattern can't contain one. Check: clog -f ~/.task/config/clog.rules
+#
+# Remove a # to try one:
+
+#default rule /[Uu]rgent|ASAP/              --> bold red match
+#default rule /https?:[^ ]+/                --> underline match
+#next    rule /\([^)]*\)/                   --> color245 match
+#list    rule "waiting for"                 --> on color236 line

@@ -1,4 +1,9 @@
 
+New Features in clog 1.5.0
+
+  - Colors input that is already colored, on top of its own colors.
+  - Works as a filter for tw (awesome-taskwarrior): tw-clog.
+
 New Features in clog 1.4.0
 
   - Allows nested 'include <file>' statements in ~/.flodrc.

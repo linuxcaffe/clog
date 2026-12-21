@@ -1,0 +1,12 @@
+# clog.rc: which reports clog colors (through tw), and with which rules
+#
+# clog=on                   every report: the rules in section "default", then those in the section
+#                           named after the report ("next", "list"...)
+# clog=off                  none, except reports switched on below
+# report.NAME.clog=off      not this one
+# report.NAME.clog=on       this one, even with clog=off
+# report.NAME.clog=a,b      this one, with sections a and b after "default", not its own name
+#
+# The rules are in clog.rules. A station's own settings go in ~/.task/local.rc. Once: tw rc.clog=off next
+
+clog=on

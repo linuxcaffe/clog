@@ -87,6 +87,7 @@ Rule::Rule (const std::string& line)
           pattern = "(" + pattern + ")";
 
       _rx = RX (pattern, true);
+      _rx.match ("");   // Compiles it, so a bad pattern is reported with its rule
       return;
     }
 

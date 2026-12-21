@@ -19,16 +19,16 @@ Basic Installation
 Briefly, these shell commands will unpack, build and install clog:
 
   $ git clone --recursive https://github.com/linuxcaffe/clog.git     [1]
-  $ cd clog-1.4.0                                                    [2]
+  $ cd clog                                                    [2]
   $ cmake .                                                          [3]
   $ make                                                             [4]
-  $ make test                                                        [5]
+  $ make check                                                       [5]
   $ sudo make install                                                [6]
-  $ cd .. ; rm -r clog-1.4.0                                         [7]
+  $ cd .. ; rm -r clog                                         [7]
 
 These commands are explained below:
 
-  1. Unpacks the source tarball.  This creates the directory clog-1.4.0,
+  1. Unpacks the source tarball.  This creates the directory clog,
      containing all the code.
 
   2. Change directory to the root of the distribution.
