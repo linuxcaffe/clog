@@ -1,4 +1,4 @@
-cmake_minimum_required (VERSION 3.5)
+cmake_minimum_required (VERSION 3.10)
 
 include_directories (${CMAKE_SOURCE_DIR}
                      ${CMAKE_SOURCE_DIR}/src
@@ -14,6 +14,7 @@ set (test_SRCS rule.t)
 add_custom_target (check COMMAND rule.t
                          COMMAND ${CMAKE_COMMAND} -E env CLOG=$<TARGET_FILE:clog_executable>
                                  python3 -m pytest -q ${CMAKE_SOURCE_DIR}/test/test_color_input.py
+                                         ${CMAKE_SOURCE_DIR}/test/test_tw_clog.py
                          DEPENDS ${test_SRCS} clog_executable)
 
 foreach (src_FILE ${test_SRCS})

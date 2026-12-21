@@ -12,7 +12,7 @@
 - A rule with a bad color or pattern, or an include that can't be read, is reported
   on stderr with its file and line, and skipped. A missing rc file no longer
   swallows the input.
-- CMake 3.5 or later (builds with 4 too); 'make check' runs the tests.
+- CMake 3.10 or later (builds with 4 too); 'make check' runs the tests.
 - tw-clog, clog.rc, clog.rules: clog as an output filter for tw's reports
   (awesome-taskwarrior), with clog-build to build it into ~/.local.
 
