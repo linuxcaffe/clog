@@ -50,17 +50,14 @@ extern bool loadRules (const std::string&, std::vector <Rule>&);
 // Applies all the rules in all the sections specified.
 // Note that processing does not stop after the first rule match, it keeps going.
 void applyRules (
-  Composite& composite,
+  Line& line,
   bool& blanks,
   std::vector <Rule>& rules,
-  const std::vector <std::string>& sections,
-  const std::string& line)
+  const std::vector <std::string>& sections)
 {
-  composite.add (line, 0, {0});
-
   for (const auto& section : sections)
     for (auto& rule : rules)
-      rule.apply (composite, blanks, section, line);
+      rule.apply (line, blanks, section);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -153,21 +150,20 @@ int main (int argc, char** argv)
     std::vector <Rule> rules;
     if (loadRules (rcFile, rules))
     {
-      Composite composite;
+      Line line;
 
       // Main loop: read line, apply rules, write line.
-      std::string line;
-      while (getline (std::cin, line)) // Strips \n
+      std::string input;
+      while (getline (std::cin, input)) // Strips \n
       {
-        auto length = line.length ();
+        line.read (input);
         bool blanks = false;
-        applyRules (composite, blanks, rules, sections, line);
+        applyRules (line, blanks, rules, sections);
 
         if (blanks)
           std::cout << "\n";
 
-        auto output = composite.str ();
-        if (output.length () || output.length () == length)
+        if (! line.suppressed ())
         {
           if (prepend_date || prepend_time)
           {
@@ -186,13 +182,11 @@ int main (int argc, char** argv)
                         << std::setw (2) << std::setfill ('0') << t->tm_sec  << ' ';
           }
 
-          std::cout << output << "\n";
+          std::cout << line.str () << "\n";
         }
 
         if (blanks)
           std::cout << "\n";
-
-        composite.clear ();
       }
     }
     else

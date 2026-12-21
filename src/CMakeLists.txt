@@ -4,11 +4,10 @@ include_directories (${CMAKE_SOURCE_DIR}
                      ${CMAKE_SOURCE_DIR}/src/libshared/src
                      ${CLOG_INCLUDE_DIRS})
 
-set (clog_SRCS clog.cpp rules.cpp Rule.cpp Rule.h)
+set (clog_SRCS clog.cpp rules.cpp Rule.cpp Rule.h Line.cpp Line.h)
 
 set (libshared_SRCS
                     libshared/src/Color.cpp         libshared/src/Color.h
-                    libshared/src/Composite.cpp     libshared/src/Composite.h
                     libshared/src/FS.cpp            libshared/src/FS.h
                     libshared/src/Pig.cpp           libshared/src/Pig.h
                     libshared/src/RX.cpp            libshared/src/RX.h

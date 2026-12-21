@@ -87,6 +87,11 @@ rgb200 on grey4
 Instead of coloring the whole line, specifying 'match' instead will only color
 the parts of the line that match.
 
+Input may already be colored.  Patterns match the visible text, and colors go on
+top of what is there: a foreground color ('red') replaces only the foreground, a
+background color ('on blue') only the background, and attributes such as bold and
+underline add up.  Rules that match the same text combine in the same way.
+
 .SH EXAMPLE Rulesets
 Here is an example ~/.clogrc file.
 

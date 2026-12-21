@@ -78,6 +78,8 @@ Rule::Rule (const std::string& line)
 
       _color = Color (color_name);
 
+      _anchored = pattern[0] == '^' && pattern.find ('|') == std::string::npos;
+
       // Now for "match" context patterns, add an enclosing ( ... ) if not
       // already present.
       if (_context == "match")
@@ -140,8 +142,10 @@ Rule::Rule (const std::string& line)
 //   - match     Colorizes the matching part
 //   - blank     Adds a blank line before and after
 //
-bool Rule::apply (Composite& composite, bool& blanks, const std::string& section, const std::string& line)
+bool Rule::apply (Line& input, bool& blanks, const std::string& section)
 {
+  const auto& line = input.text ();
+
   if (_section == section)
   {
     if (_context == "suppress")
@@ -150,7 +154,7 @@ bool Rule::apply (Composite& composite, bool& blanks, const std::string& section
       {
         if (line.find (_fragment) != std::string::npos)
         {
-          composite.clear ();
+          input.suppress ();
           return true;
         }
       }
@@ -158,7 +162,7 @@ bool Rule::apply (Composite& composite, bool& blanks, const std::string& section
       {
         if (_rx.match (line))
         {
-          composite.clear ();
+          input.suppress ();
           return true;
         }
       }
@@ -170,7 +174,7 @@ bool Rule::apply (Composite& composite, bool& blanks, const std::string& section
       {
         if (line.find (_fragment) != std::string::npos)
         {
-          composite.add (line, 0, _color);
+          input.color (0, line.length (), _color);
           return true;
         }
       }
@@ -178,7 +182,7 @@ bool Rule::apply (Composite& composite, bool& blanks, const std::string& section
       {
         if (_rx.match (line))
         {
-          composite.add (line, 0, _color);
+          input.color (0, line.length (), _color);
           return true;
         }
       }
@@ -192,7 +196,7 @@ bool Rule::apply (Composite& composite, bool& blanks, const std::string& section
         auto pos = line.find (_fragment);
         while (pos != std::string::npos)
         {
-          composite.add (line.substr (pos, _fragment.length ()), pos, _color);
+          input.color (pos, pos + _fragment.length (), _color);
           pos = line.find (_fragment, pos + 1);
           found = true;
         }
@@ -206,8 +210,10 @@ bool Rule::apply (Composite& composite, bool& blanks, const std::string& section
         std::vector <int> end;
         if (_rx.match (start, end, line))
         {
-          for (unsigned int i = 0; i < start.size (); ++i)
-            composite.add (line.substr (start[i], end[i] - start[i]), start[i], _color);
+          // RX resumes after each match as if on a new line, where ^ matches again.
+          auto count = _anchored ? 1 : start.size ();
+          for (unsigned int i = 0; i < count; ++i)
+            input.color (start[i], end[i], _color);
 
           return true;
         }

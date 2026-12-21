@@ -30,19 +30,20 @@
 #include <string>
 #include <Color.h>
 #include <RX.h>
-#include <Composite.h>
+#include <Line.h>
 
 class Rule
 {
 public:
   explicit Rule (const std::string&);
-  bool apply (Composite&, bool&, const std::string&, const std::string&);
+  bool apply (Line&, bool&, const std::string&);
 
 public:
   std::string _section  {};
   Color       _color    {};
   std::string _context  {};
   RX          _rx       {};   // Regex for rule
+  bool        _anchored {false}; // Regex starts with ^
   std::string _fragment {};   // String pattern for rule (not regex)
 };
 
